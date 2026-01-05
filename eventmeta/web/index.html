@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ================= META ================= -->
+<meta charset="UTF-8">
+<title>EventMeta | Smart Event Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ================= FONTS & ICONS ================= -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- ================= STYLES ================= -->
+<style>
+/* ---------- VARIABLES ---------- */
+:root{
+    --bg:#020617;
+    --glass:rgba(255,255,255,0.08);
+    --border:rgba(255,255,255,0.15);
+    --primary:#22d3ee;
+    --accent:#a855f7;
+    --text:#e5e7eb;
+    --muted:#94a3b8;
+}
+
+/* ---------- RESET ---------- */
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ---------- BASE ---------- */
+body{
+    font-family:Poppins,sans-serif;
+    background:radial-gradient(circle at top,#020617,#000);
+    color:var(--text);
+}
+
+/* ---------- HEADER ---------- */
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 50px;
+    backdrop-filter:blur(15px);
+    background:rgba(2,6,23,0.85);
+    border-bottom:1px solid var(--border);
+}
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+.logo i{
+    font-size:26px;
+    background:linear-gradient(45deg,var(--primary),var(--accent));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+.logo span{
+    font-size:22px;
+    font-weight:700;
+}
+nav a{
+    color:var(--muted);
+    margin-left:26px;
+    text-decoration:none;
+    font-weight:500;
+}
+nav a:hover{color:var(--primary)}
+
+/* ---------- HERO ---------- */
+.hero{
+    padding:110px 20px;
+    text-align:center;
+    max-width:1000px;
+    margin:auto;
+}
+.hero h1{
+    font-size:52px;
+    margin-bottom:22px;
+}
+.hero h1 span{
+    background:linear-gradient(45deg,var(--primary),var(--accent));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+.hero p{
+    color:var(--muted);
+    font-size:18px;
+}
+
+/* SIGNUP BUTTON */
+.hero-actions{
+    margin-top:35px;
+}
+.btn-signup{
+    padding:14px 34px;
+    font-size:16px;
+    font-weight:600;
+    border-radius:30px;
+    border:none;
+    cursor:pointer;
+    background:linear-gradient(45deg,var(--primary),var(--accent));
+    color:#000;
+}
+
+/* ---------- STATS ---------- */
+.stats{
+    margin-top:50px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:22px;
+}
+.stat{
+    background:var(--glass);
+    border:1px solid var(--border);
+    padding:26px;
+    border-radius:20px;
+}
+.stat h3{
+    font-size:34px;
+    color:var(--primary);
+}
+.stat p{color:var(--muted)}
+
+/* ---------- SECTION COMMON ---------- */
+section{padding:90px 40px}
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+.section-title h2{font-size:36px}
+.section-title p{color:var(--muted)}
+
+/* ---------- FEATURES ---------- */
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+    max-width:1200px;
+    margin:auto;
+}
+.feature{
+    background:linear-gradient(180deg,var(--glass),transparent);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:32px;
+    transition:.3s;
+}
+.feature:hover{
+    transform:translateY(-8px);
+    border-color:var(--primary);
+}
+.feature i{
+    font-size:34px;
+    color:var(--primary);
+    margin-bottom:16px;
+}
+
+/* ---------- ADMIN ---------- */
+.admin-box{
+    max-width:1000px;
+    margin:70px auto 0;
+    background:linear-gradient(135deg,#020617,#0f172a);
+    border:1px solid var(--border);
+    border-radius:26px;
+    padding:45px;
+}
+.admin-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:22px;
+    margin-bottom:30px;
+}
+.admin-stat{
+    background:var(--glass);
+    border-radius:18px;
+    padding:22px;
+}
+.admin-stat h3{color:var(--primary)}
+
+/* ---------- EVENTS ---------- */
+.events{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+.event{
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:22px;
+    overflow:hidden;
+}
+.event-top{
+    height:150px;
+    background:linear-gradient(45deg,var(--primary),var(--accent));
+}
+.event-body{padding:26px}
+.event-date{
+    color:var(--primary);
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+/* ---------- FOOTER ---------- */
+footer{
+    padding:60px 40px 30px;
+    border-top:1px solid var(--border);
+}
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:40px;
+}
+footer a{
+    color:var(--muted);
+    text-decoration:none;
+}
+footer a:hover{color:var(--primary)}
+.copy{
+    text-align:center;
+    margin-top:30px;
+    color:var(--muted);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:768px){
+    header{flex-direction:column;gap:15px}
+    .hero h1{font-size:38px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+    <div class="logo">
+        <i class="fa-solid fa-calendar-check"></i>
+        <span>EventMeta</span>
+    </div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#admin">Admin</a>
+        <a href="#events">Events</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+    <h1>Manage Events <span>Smarter</span> With AI</h1>
+    <p>Create, analyze, and automate events using next-generation intelligence.</p>
+
+    <div class="hero-actions">
+        <button class="btn-signup" onclick="location.href='register.html'">
+            Create Free Account
+        </button>
+    </div>
+
+    <div class="stats">
+        <div class="stat"><h3>12K+</h3><p>Events Hosted</p></div>
+        <div class="stat"><h3>600K+</h3><p>Users</p></div>
+        <div class="stat"><h3>98%</h3><p>Success Rate</p></div>
+    </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features">
+    <div class="section-title">
+        <h2>Powerful Features</h2>
+        <p>Everything needed for modern event management</p>
+    </div>
+
+    <div class="features">
+        <div class="feature"><i class="fa-solid fa-brain"></i><h3>AI Insights</h3><p>Smart analytics & predictions.</p></div>
+        <div class="feature"><i class="fa-solid fa-bolt"></i><h3>Automation</h3><p>Zero-effort workflows.</p></div>
+        <div class="feature"><i class="fa-solid fa-globe"></i><h3>Hybrid Events</h3><p>Online + offline support.</p></div>
+        <div class="feature"><i class="fa-solid fa-lock"></i><h3>Secure</h3><p>Enterprise-grade protection.</p></div>
+    </div>
+
+    <!-- ================= ADMIN ================= -->
+    <div class="admin-box" id="admin">
+        <h2>Admin Dashboard</h2>
+        <div class="admin-grid">
+            <div class="admin-stat"><h3>312</h3><p>Live Events</p></div>
+            <div class="admin-stat"><h3>18,200</h3><p>Registrations</p></div>
+            <div class="admin-stat"><h3>99.9%</h3><p>Uptime</p></div>
+        </div>
+        <button class="btn-signup" onclick="location.href='adminlogin.html'">
+            Admin Login
+        </button>
+    </div>
+</section>
+
+<!-- ================= EVENTS ================= -->
+<section id="events">
+    <div class="section-title">
+        <h2>Upcoming Events</h2>
+        <p>Don’t miss out</p>
+    </div>
+
+    <div class="events">
+        <div class="event">
+            <div class="event-top"></div>
+            <div class="event-body">
+                <div class="event-date">March 2025</div>
+                <h3>AI Future Summit</h3>
+                <p>Top AI innovators worldwide.</p>
+                <button class="btn-signup" style="width:100%">Register</button>
+            </div>
+        </div>
+
+        <div class="event">
+            <div class="event-top"></div>
+            <div class="event-body">
+                <div class="event-date">April 2025</div>
+                <h3>Web3 Expo</h3>
+                <p>Blockchain & decentralization.</p>
+                <button class="btn-signup" style="width:100%">Register</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact">
+    <div class="footer-grid">
+        <div>
+            <h3>EventMeta</h3>
+            <p>AI-powered event ecosystem.</p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <p><a href="#home">Home</a></p>
+            <p><a href="#admin">Admin</a></p>
+            <p><a href="#events">Events</a></p>
+        </div>
+        <div>
+            <h3>Newsletter</h3>
+            <input type="email" placeholder="Email" style="padding:10px;width:100%">
+            <button class="btn-signup" style="margin-top:10px;width:100%">Subscribe</button>
+        </div>
+    </div>
+    <div class="copy">© 2025 EventMeta. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

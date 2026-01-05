@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Manage Events</title>
+<style>
+*{ box-sizing:border-box; }
+body{ margin:0; font-family:"Segoe UI", Arial, sans-serif; background:#f1f5f9; }
+.topbar{ height:60px; background:#0f172a; color:white; display:flex; justify-content:space-between; align-items:center; padding:0 25px; }
+.topbar h2{ margin:0; font-size:20px; }
+.admin{ display:flex; align-items:center; gap:15px; }
+.logout-btn{ background:#ef4444; color:white; padding:7px 15px; text-decoration:none; border-radius:6px; font-size:14px; }
+.logout-btn:hover{ background:#dc2626; }
+.layout{ display:flex; }
+.sidebar{ width:230px; min-height:calc(100vh - 60px); background:#1e293b; padding-top:20px; }
+.sidebar h3{ color:#e5e7eb; text-align:center; margin-bottom:25px; }
+.sidebar a{ display:block; color:#cbd5f5; padding:12px 25px; text-decoration:none; font-size:15px; }
+.sidebar a:hover{ background:#334155; color:white; }
+.content{ flex:1; padding:30px; }
+.header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; }
+.add-btn{ background:#16a34a; color:white; border:none; padding:10px 15px; font-size:15px; font-weight:bold; border-radius:6px; cursor:pointer; }
+.add-btn:hover{ background:#15803d; }
+form{ display:none; background:#fff; padding:20px; border-radius:8px; margin-bottom:20px; box-shadow:0 5px 15px rgba(0,0,0,0.08); }
+.row{ display:flex; gap:15px; margin-bottom:15px; }
+.col{ flex:1; }
+label{ font-weight:bold; display:block; margin-bottom:5px; }
+input{ width:100%; padding:10px; border:1px solid #ddd; border-radius:4px; font-size:14px; }
+input:focus{ outline:none; border-color:#2563eb; box-shadow:0 0 0 3px rgba(37, 99, 235, 0.1); }
+.save-btn{ background:#2563eb; color:white; border:none; padding:10px 20px; font-weight:bold; border-radius:6px; cursor:pointer; font-size:14px; margin-right:10px; }
+.save-btn:hover{ background:#1d4ed8; }
+.cancel-btn{ background:#6b7280; color:white; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; font-size:14px; }
+.cancel-btn:hover{ background:#4b5563; }
+.form-actions{ margin-top:20px; display:flex; gap:10px; }
+table{ width:100%; border-collapse:collapse; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,0.05); }
+th,td{ padding:12px; border:1px solid #ddd; text-align:center; }
+th{ background:#f8fafc; font-weight:600; color:#1e293b; }
+tr:hover{ background:#f8fafc; }
+.poster{ width:70px; height:45px; object-fit:cover; border-radius:4px; }
+.action-buttons{ display:flex; gap:8px; justify-content:center; }
+.edit-btn{ background:#2563eb; color:white; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-size:13px; text-decoration:none; }
+.edit-btn:hover{ background:#1d4ed8; }
+.delete-btn{ background:#ef4444; color:white; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-size:13px; }
+.delete-btn:hover{ background:#dc2626; }
+.required::after{ content:" *"; color:#ef4444; }
+.success-message{ background:#10b981; color:white; padding:10px; border-radius:5px; margin-bottom:15px; display:none; }
+.error-message{ background:#ef4444; color:white; padding:10px; border-radius:5px; margin-bottom:15px; display:none; }
+.small-text{ font-size:12px; color:#6b7280; margin-top:5px; }
+.rupee-symbol{ font-family:Arial; }
+.free-event{ color:#10b981; font-weight:bold; }
+</style>
+</head>
+
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+    <h2>EventMeta Admin</h2>
+    <div class="admin">
+        <span>Welcome, <b>Admin</b></span>
+        <a href="index.html" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<!-- ===== MAIN LAYOUT ===== -->
+<div class="layout">
+
+<!-- ===== SIDEBAR ===== -->
+<div class="sidebar">
+    <h3>Admin Menu</h3>
+    <a href="admindashboard.html">Dashboard</a>
+    <a href="manageevent.html" style="background:#334155;color:white;">Manage Events</a>
+    <a href="profile.html">User Profiles</a>
+    <a href="#">Reports</a>
+    <a href="#">Settings</a>
+</div>
+
+<!-- ===== CONTENT ===== -->
+<div class="content">
+
+<div class="success-message" id="successMessage"></div>
+<div class="error-message" id="errorMessage"></div>
+
+<div class="header">
+    <h2>Manage Events</h2>
+    <button class="add-btn" id="addEventBtn">➕ Add Event</button>
+</div>
+
+<!-- ADD EVENT FORM - FIXED -->
+<form id="eventForm" action="adminaddevent" method="post" enctype="multipart/form-data">
+    <div class="row">
+        <div class="col">
+            <label class="required">Event Name</label>
+            <input type="text" name="event_name" id="event_name" placeholder="Enter event name" required>
+        </div>
+        <div class="col">
+            <label class="required">City</label>
+            <input type="text" name="city" id="city" placeholder="Enter city" required>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <label class="required">Venue</label>
+            <input type="text" name="venue" id="venue" placeholder="Enter venue" required>
+        </div>
+        <div class="col">
+            <label class="required">Date</label>
+            <input type="date" name="event_date" id="event_date" required>
+            <div class="small-text">Select event date</div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <label class="required">Show In</label>
+            <input type="time" name="show_in" id="show_in" required>
+            <div class="small-text">Start time</div>
+        </div>
+        <div class="col">
+            <label class="required">Show Out</label>
+            <input type="time" name="show_out" id="show_out" required>
+            <div class="small-text">End time</div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <label class="required">Ticket Price (<span class="rupee-symbol">₹</span>)</label>
+            <input type="number" name="ticket_price" id="ticket_price" placeholder="0.00" step="0.01" min="0" required>
+            <div class="small-text">Enter price in Indian Rupees (₹). Enter 0 for free events</div>
+        </div>
+
+        <div class="col">
+            <label>Poster (Optional)</label>
+            <input type="file" name="poster" id="poster" accept="image/*">
+            <div class="small-text">Max size: 5MB, Accepted: JPG, PNG, GIF</div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="save-btn">Save Event</button>
+        <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
+    </div>
+</form>
+
+<!-- EVENT TABLE -->
+<table>
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Poster</th>
+    <th>Event</th>
+    <th>City</th>
+    <th>Venue</th>
+    <th>Date</th>
+    <th>Start Time</th>
+    <th>End Time</th>
+    <th>Ticket Price</th>
+    <th>Action</th>
+</tr>
+</thead>
+<tbody id="eventTable">
+    <!-- Data will be loaded dynamically -->
+    <tr>
+        <td colspan="10" style="text-align:center;padding:40px;color:#6b7280;">
+            Loading events...
+        </td>
+    </tr>
+</tbody>
+</table>
+
+</div>
+</div>
+
+<script>
+// Indian Rupees Formatter
+function formatRupees(amount) {
+    if (amount == 0 || amount == '0') return '<span class="free-event">FREE</span>';
+    
+    // Convert to number
+    const num = parseFloat(amount);
+    
+    // Format with Indian numbering system
+    const formatted = new Intl.NumberFormat('en-IN', {
+        maximumFractionDigits: 2,
+        minimumFractionDigits: 2
+    }).format(num);
+    
+    return `<span class="rupee-symbol">₹</span>${formatted}`;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('eventForm');
+    const addBtn = document.getElementById('addEventBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const successMsg = document.getElementById('successMessage');
+    const errorMsg = document.getElementById('errorMessage');
+    const ticketPriceInput = document.getElementById('ticket_price');
+    
+    // Add rupee symbol placeholder
+    ticketPriceInput.placeholder = "₹ 0.00";
+    
+    // Add Indian Rupees symbol on focus
+    ticketPriceInput.addEventListener('focus', function() {
+        if (!this.value) {
+            this.value = '';
+        }
+    });
+    
+    // Format on blur (optional)
+    ticketPriceInput.addEventListener('blur', function() {
+        if (this.value) {
+            const num = parseFloat(this.value);
+            if (!isNaN(num)) {
+                this.value = num.toFixed(2);
+            }
+        }
+    });
+    
+    // Check URL for success/error messages
+    const urlParams = new URLSearchParams(window.location.search);
+    const success = urlParams.get('success');
+    const error = urlParams.get('error');
+    
+    if (success) {
+        showMessage(success, 'success');
+        // Clear URL parameters
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+    
+    if (error) {
+        showMessage(error, 'error');
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+    
+    // Set minimum date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('event_date').min = today;
+    
+    // Show form when Add Event button is clicked
+    addBtn.addEventListener('click', function() {
+        form.style.display = 'block';
+        window.scrollTo({ top: form.offsetTop - 20, behavior: 'smooth' });
+    });
+    
+    // Hide form when Cancel button is clicked
+    cancelBtn.addEventListener('click', function() {
+        form.style.display = 'none';
+        form.reset();
+    });
+    
+    // Form validation and submission
+    form.addEventListener('submit', function(e) {
+        // Basic validation
+        const eventName = document.getElementById('event_name').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const venue = document.getElementById('venue').value.trim();
+        const eventDate = document.getElementById('event_date').value;
+        const ticketPrice = document.getElementById('ticket_price').value;
+        
+        if (!eventName || !city || !venue || !eventDate || ticketPrice === '') {
+            e.preventDefault();
+            showMessage('Please fill in all required fields', 'error');
+            return;
+        }
+        
+        // Validate ticket price is a valid number
+        const priceNum = parseFloat(ticketPrice);
+        if (isNaN(priceNum) || priceNum < 0) {
+            e.preventDefault();
+            showMessage('Please enter a valid ticket price in ₹', 'error');
+            return;
+        }
+        
+        // Show loading state
+        const submitBtn = form.querySelector('.save-btn');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Saving...';
+        submitBtn.disabled = true;
+        
+        // File size validation (client-side)
+        const posterInput = document.getElementById('poster');
+        if (posterInput.files.length > 0) {
+            const fileSize = posterInput.files[0].size / 1024 / 1024; // in MB
+            if (fileSize > 5) {
+                e.preventDefault();
+                showMessage('File size must be less than 5MB', 'error');
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                return;
+            }
+        }
+        
+        // Form will submit to servlet
+    });
+    
+    // Load events on page load
+    loadEvents();
+});
+
+function showMessage(message, type) {
+    const successMsg = document.getElementById('successMessage');
+    const errorMsg = document.getElementById('errorMessage');
+    
+    if (type === 'success') {
+        successMsg.textContent = message;
+        successMsg.style.display = 'block';
+        errorMsg.style.display = 'none';
+        
+        // Auto-hide after 5 seconds
+        setTimeout(() => {
+            successMsg.style.display = 'none';
+        }, 5000);
+    } else {
+        errorMsg.textContent = message;
+        errorMsg.style.display = 'block';
+        successMsg.style.display = 'none';
+    }
+}
+
+async function loadEvents() {
+    try {
+        // Fetch events from server
+        const response = await fetch('GetEventsServlet');
+        const data = await response.json();
+        
+        const table = document.getElementById('eventTable');
+        
+        if (data.success && data.events.length > 0) {
+            table.innerHTML = data.events.map(event => `
+                <tr>
+                    <td>${event.id}</td>
+                    <td>
+                        ${event.poster ? 
+                            `<img class="poster" src="uploads/${event.poster}" alt="${event.event_name}" 
+                                  onerror="this.src='https://via.placeholder.com/70x45/e2e8f0/64748b?text=No+Image'">` : 
+                            `<img class="poster" src="https://via.placeholder.com/70x45/e2e8f0/64748b?text=No+Image" alt="No Image">`
+                        }
+                    </td>
+                    <td>${event.event_name}</td>
+                    <td>${event.city}</td>
+                    <td>${event.venue}</td>
+                    <td>${formatDate(event.event_date)}</td>
+                    <td>${event.show_in ? event.show_in.substring(0,5) : 'N/A'}</td>
+                    <td>${event.show_out ? event.show_out.substring(0,5) : 'N/A'}</td>
+                    <td>
+                        ${formatRupees(event.ticket_price)}
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <a href="editevent.jsp?id=${event.id}" class="edit-btn">Edit</a>
+                            <button class="delete-btn" onclick="deleteEvent(${event.id}, '${event.event_name.replace(/'/g, "\\'")}')">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        } else {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="10" style="text-align:center;padding:40px;color:#6b7280;">
+                        No events found. Click "Add Event" to create one.
+                    </td>
+                </tr>
+            `;
+        }
+    } catch (error) {
+        console.error('Error loading events:', error);
+        const table = document.getElementById('eventTable');
+        table.innerHTML = `
+            <tr>
+                <td colspan="10" style="text-align:center;padding:40px;color:#ef4444;">
+                    Error loading events. Please try again.
+                </td>
+            </tr>
+        `;
+    }
+}
+
+function formatDate(dateString) {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-IN', { 
+        year: 'numeric', 
+        month: 'short', 
+        day: 'numeric' 
+    });
+}
+
+function deleteEvent(eventId, eventName) {
+    if (confirm(`Are you sure you want to delete event: "${eventName}"?`)) {
+        // Create and submit form for deletion
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = 'DeleteEventServlet';
+        
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'eventId';
+        input.value = eventId;
+        
+        form.appendChild(input);
+        document.body.appendChild(form);
+        form.submit();
+    }
+}
+</script>
+
+</body>
+</html>
